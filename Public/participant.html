@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Awareness Study</title>
+<style>
+body{font:16px system-ui;background:#f4f6fa;color:#18202b;margin:0;padding:28px 16px}.card{max-width:420px;margin:5vh auto;background:#fff;border:1px solid #e1e6ee;border-radius:16px;padding:24px;box-shadow:0 8px 30px #1522380d}h1{font-size:1.45rem}.notice{background:#fff7e8;padding:12px;border-radius:9px;line-height:1.45}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd4df;border-radius:8px;font-size:1rem}button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:#4f5ed7;color:white;font-weight:700}small{color:#657184;line-height:1.5}.hidden{display:none}.ok{background:#edf6ef;padding:12px;border-radius:9px;margin-top:12px}
+</style><body><main class="card">
+<h1>Security awareness study</h1>
+<p class="notice"><b>Research disclosure:</b> This is a simulated login exercise, not Instagram or Meta. Do not enter a real password or personal account details. Participation is voluntary.</p>
+<div id="consentBox"><p>Please confirm that you understand this is a security-awareness simulation and that the study records a visit, your consent choice, and whether you submit the dummy form. A coarse browser category may be recorded.</p><button id="agree">I consent and want to continue</button><button id="decline" style="background:#687386">I do not consent</button></div>
+<form id="sim" class="hidden">
+<label for="code">Optional study code</label><input id="code" maxlength="30" autocomplete="off" placeholder="Use a study code, not your name">
+<label for="dummy">Dummy password (never transmitted)</label><input id="dummy" type="password" autocomplete="new-password" placeholder="Do not use a real password">
+<button type="submit">Submit simulated form</button>
+</form>
+<div id="result" class="ok hidden"></div>
+<p><small>After the exercise, participants should receive a debrief explaining the warning signs and the purpose of the study.</small></p>
+</main><script>
+const token=location.pathname.split("/").pop();
+async function event(type){try{await fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,type})})}catch{}}
+document.getElementById("agree").onclick=async()=>{await event("consent");document.getElementById("consentBox").classList.add("hidden");document.getElementById("sim").classList.remove("hidden")};
+document.getElementById("decline").onclick=()=>{document.getElementById("consentBox").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("result").textContent="No problem. No simulation data will be recorded beyond the initial page visit."};
+document.getElementById("sim").onsubmit=async e=>{e.preventDefault();document.getElementById("dummy").value="";await event("simulated_attempt");document.getElementById("sim").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("result").textContent="Simulation complete. The password field was cleared and no password was collected or transmitted. Thank you."};
+</script></body></html>
